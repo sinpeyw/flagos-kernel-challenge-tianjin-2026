@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite this repository."
+title: "FlagOS Kernel Challenge Tianjin 2026 Solutions"
+type: software
+authors:
+  - name: "KernelGen Tianjin Station contributors"
+date-released: "2026-07-24"
+license: MIT
+version: 1.0.0
