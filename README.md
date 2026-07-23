@@ -2,7 +2,7 @@
 
 本仓库开源[**FlagOS 24小时算子赏金挑战赛 – 天津站**](https://kernelgen.flagos.io/challenge?lang=zh)三道赛题的最终实现及优化报告。代码基于 PyTorch 与 Triton 3.5，面向 NVIDIA、天数智芯、海光和沐曦四类加速器后端优化。
 
-## 最终官方榜单成绩
+## 榜单成绩
 
 | 题目 | 排名 | 平均加速比 | 海光 | 沐曦 | NVIDIA | 天数智芯 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -15,17 +15,6 @@
 - **MRoPE Fused**：融合多模态旋转位置编码，同时处理 Query 与 Key，覆盖 Qwen2-VL、Qwen3-VL 和 GLM-4V 的连续分段、交错与 `axis_map` 映射。
 - **TopK SoftPlus Sqrt**：面向 DeepSeek-V3/V4 MoE 路由，将 `softplus + sqrt` 评分、偏置 Top-K、可选归一化和 hash routing 融合为少量 Triton kernel。
 - **Top-K Per Row Prefill**：面向 DeepSeek V4 稀疏注意力 prefill，在每行动态有效区间内从最多 129,280 个 logit 中选择 Top-K，并返回相对索引。
-
-## 官方评测平台
-
-| 平台 | 官方页面名称 | API 标识 |
-|---|---|---|
-| NVIDIA | NVIDIA | `nvidia` |
-| 天数智芯 | Iluvatar CoreX | `tianShu` |
-| 海光 | Hygon | `hygon` |
-| 沐曦 | Metax | `metax` |
-
-天津站归档只保留了平台名称，没有保存可复核的具体芯片型号与运行时版本，因此本仓库不对硬件型号作推断。
 
 ## 最终代码
 
@@ -43,15 +32,7 @@
 
 ## 使用
 
-代码沿用赛事要求的函数签名，并依赖赛事版 PyTorch 与 Triton 3.5。三个入口分别为：
-
-```python
-mrope(...)
-topk_softplus_sqrt(...)
-top_k_per_row_prefill(...)
-```
-
-Task 01 和 Task 03 包含针对赛事公开 workload 与评测分布的专用路径；迁移到不同形状或数据分布前，请先阅读对应报告中的适用边界。
+代码沿用赛事要求的函数签名，并依赖赛事版 PyTorch 与 Triton 3.5。Task 01 和 Task 03 包含针对赛事公开 workload 与评测分布的专用路径；迁移到不同形状或数据分布前，请先阅读对应报告中的适用边界。
 
 ## 相关项目
 
@@ -61,4 +42,4 @@ Task 01 和 Task 03 包含针对赛事公开 workload 与评测分布的专用�
 
 ## License
 
-本仓库采用 [MIT License](LICENSE)，可自由使用、复制、修改和分发；再分发时需保留版权与许可声明。
+本仓库采用 [MIT License](LICENSE)许可声明。
